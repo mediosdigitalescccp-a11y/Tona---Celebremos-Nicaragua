@@ -140,7 +140,7 @@ button, select, input, textarea, table, svg, svg text { font-family: "Montserrat
 .kv b { text-align: right; }
 
 .cres { display: flex; flex-wrap: wrap; gap: 12px; }
-.cres > * { flex: 1 1 calc((100% - (var(--per, 5) - 1) * 12px) / var(--per, 5)); min-width: 0; }
+.cres > * { flex: 0 0 calc((100% - (var(--k, var(--per, 5)) - 1) * 12px) / var(--k, var(--per, 5))); min-width: 0; }
 .cre { background: var(--panel-2); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--line); min-width: 0; text-decoration: none; color: inherit; }
 .thumb { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(145deg, var(--green-l), var(--green-d)); }
 .thumb.sq { aspect-ratio: 1 / 1; }
@@ -350,7 +350,7 @@ details.notes summary { color: #fff; }
   .stage .n { width: 36px; height: 36px; }
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gra { grid-template-columns: 1fr; }
-  .blk .ch-tiles { grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr)); }
+  .blk .ch-tiles { grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr)); } .blk .ch-tiles > *:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .camp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exec-side { display: none; }
   .exec { padding-left: 4%; background: #01310f url(img/fondo_resumen.webp?v=2) 40% bottom / 130% auto no-repeat; padding-bottom: 24%; }
@@ -677,7 +677,8 @@ details.notes summary { color: #fff; }
   const metaThumb = (n, e) => metaSrc(n, e) ? `<span class="bgi" style="background-image:url('${metaSrc(n, e)}')"></span><img class="fg" src="${metaSrc(n, e)}" referrerpolicy="no-referrer" onerror="this.previousElementSibling&&this.previousElementSibling.remove();this.remove()" alt="Creativo ${esc(n.replace(/_/g, ' '))}" loading="lazy">` : '';
   const YT_NAMES = {"VmWO2WqOVWA": "¡Celebremos Nicaragua!", "SyLSaqxJnfQ": "¡COLECCIONALAS TODAS!", "Av1JMjqmUEs": "CELEBREMOS NICARAGUA", "jsRlJnOV0i8": "¡COLECCIONALAS TODAS!", "v_QnSVwOHmo": "¡Celebremos Nicaragua!", "onT7Qgbeg3c": "¡COLECCIONALAS TODAS!", "fBjmiAwZuAU": "¡Celebremos Nicaragua!", "0HWEKCWoFhA": "¡Celebremos Nicaragua!", "byJwNvVRx-E": "¡Celebremos Nicaragua!", "VTArzhrHNxk": "¡Celebremos Nicaragua!", "CGGamgxcPOE": "CELEBREMOS NICARAGUA", "IJIwfkYNg0A": "CELEBREMOS NICARAGUA", "x3tvPz-pcOc": "CELEBREMOS NICARAGUA", "yJKp39IoBLw": "CELEBREMOS NICARAGUA", "IATu3PLVJ1I": "CELEBREMOS NICARAGUA", "eXMLigjan8o": "CELEBREMOS NICARAGUA", "IUaFYzU_2ek": "CELEBREMOS NICARAGUA", "oGomu0uwpy4": "CELEBREMOS NICARAGUA", "-5PRVBqsImA": "CELEBREMOS NICARAGUA", "-rNC61gFsgQ": "¡Celebremos Nicaragua!", "HXb075NbmL4": "¡Celebremos Nicaragua! RACCN", "b-ciZK09pkk": "¡Celebremos Nicaragua! Masaya", "bScckWlaHNw": "¡Celebremos Nicaragua! Chontales", "bN0ljPKfxNo": "¡COLECCIONALAS TODAS!", "qSL91xzO48g": "¡COLECCIONALAS TODAS!", "EAULttri84A": "¡Colecciona Nicaragua!", "M6hE9QoLa5o": "¡Colecciona Nicaragua!", "cheZ-7lCqIQ": "¡Celebremos Nicaragua!"};
   // Reparte las tarjetas en filas parejas y sin huecos: cada fila se estira a todo el ancho
-  const fitCres = (box) => { const n = box.children.length, max = innerWidth <= 760 ? 2 : innerWidth <= 1180 ? 3 : 5, rows = Math.ceil(n / max) || 1; box.style.setProperty('--per', Math.ceil(n / rows)); };
+  const fitCres = (box) => { const n = box.children.length, max = innerWidth <= 760 ? 2 : innerWidth <= 1180 ? 3 : 5, rows = Math.ceil(n / max) || 1, base = Math.floor(n / rows), extra = n % rows; box.style.setProperty('--per', Math.ceil(n / rows));
+    let i = 0; for (let r = 0; r < rows; r++) { const k = base + (r < extra ? 1 : 0); for (let j = 0; j < k && i < n; j++, i++) box.children[i].style.setProperty('--k', k); } };
   const drawCre = (st) => { const etapa = st.e.id, chs = CH.filter((c) => crePool(c, etapa).length); if (!chs.includes(st.cre)) st.cre = chs[0]; const creCh = st.cre;
     st.root.querySelector('[data-k="cre"]').innerHTML = chs.map((c) => `<button type="button" data-v="${c}" aria-pressed="${c === creCh}">${chName(c, etapa)}</button>`).join('');
     if (st.creFor !== creCh) { st.creAll = false; st.creFor = creCh; }
