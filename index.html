@@ -483,7 +483,7 @@ details.notes summary { color: #fff; }
     { id: 'global', nombre: 'Global', sub: 'Toda la campaña', c: 'var(--green-d)', n: '★' },
     { id: 'expectativa', nombre: 'Expectativa', sub: '25 ago – 7 sep', c: 'var(--e1)', n: '1', fase: 0 },
     { id: 'lanzamiento', nombre: 'Lanzamiento', sub: '4 sep – 2 nov · incluye Alma Pinolera', c: 'var(--e2)', n: '2', fase: 1 },
-    { id: 'colecciona', nombre: 'Colecciona', sub: 'Desde el 6 oct · activa', c: 'var(--e3)', n: '3', fase: 2 }
+    { id: 'colecciona', nombre: 'Colecciona', sub: 'Del 6 oct al 30 nov · finalizada', c: 'var(--e3)', n: '3', fase: 2 }
   ];
   const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const nf = (d) => new Intl.NumberFormat('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -491,7 +491,7 @@ details.notes summary { color: #fff; }
     M: (v) => v >= 1e6 ? nf(2).format(v / 1e6) + ' M' : v >= 1e3 ? nf(1).format(v / 1e3) + ' mil' : nf(0).format(v), fecha: (s) => { const [, m, d] = s.split('-').map(Number); return d + ' ' + MES[m - 1]; } };
   const sum = (a, k) => a.reduce((s, r) => s + (+r[k] || 0), 0);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const hoy = new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10), ult = D.actualizado, enCurso = ult >= hoy;
+  const hoy = new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10), ult = D.actualizado, COLEC_FIN = '2026-11-30', enCurso = ult >= hoy && ult < COLEC_FIN;
   const tipFor = (box) => { let t = box.querySelector(':scope > .tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; box.append(t); } return {
     show(ev, lines) { t.innerHTML = '<b>' + esc(lines[0]) + '</b>' + lines.slice(1).map((l) => '<div>' + esc(l) + '</div>').join(''); const r = box.getBoundingClientRect(); let x = ev.clientX - r.left + 12; t.style.opacity = 1; const w = t.offsetWidth; if (x + w > r.width) x = Math.max(0, ev.clientX - r.left - w - 12); t.style.left = x + 'px'; t.style.top = (ev.clientY - r.top + 12) + 'px'; },
     hide() { t.style.opacity = 0; } }; };
@@ -511,7 +511,7 @@ details.notes summary { color: #fff; }
   document.getElementById('prog').innerHTML = `<div class="prog-top"><span>Avance de la campaña<br><b>Día ${dia} de ${total}</b></span><span style="text-align:right">Datos al<br><b>${F.fecha(ult)}${enCurso ? ' (en curso)' : ''}</b></span></div>
     <div class="prog-bar">${FASES.map(([a, b, c]) => `<i style="width:${(days(a, b) + 1) / total * 100}%;background:${c};opacity:.85"></i>`).join('')}<span class="prog-now" style="left:calc(${dia / total * 100}% - 1px)"></span></div>
     <div class="prog-l"><span>25 ago</span><span>Expectativa · Lanzamiento · Colecciona</span><span>31 dic</span></div>`;
-  document.getElementById('stages').innerHTML = ET.slice(1).map((e) => { const t = T(null, e.id), live = t.hasta >= hoy || t.hasta === ult;
+  document.getElementById('stages').innerHTML = ET.slice(1).map((e) => { const t = T(null, e.id), live = (t.hasta >= hoy || t.hasta === ult) && !(e.id === 'colecciona' && ult >= COLEC_FIN);
     return `<a class="stage" href="#${e.id}" data-e="${e.id}" style="--c:${e.c}"><span class="n">${e.n}</span><span><b>${e.nombre}</b><small>${F.fecha(t.desde)} – ${F.fecha(t.hasta)} · ${F.M(t.imp)} impresiones</small></span><span class="st${live ? ' live' : ''}">${live ? 'Activa' : 'Finalizada'}</span></a>`; }).join('');
 
   const ICO = {"usd": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v18M16.5 7.5c-.8-1.3-2.4-2-4.5-2-2.6 0-4.3 1.3-4.3 3.2 0 4.4 9 2.4 9 6.8 0 2-1.9 3.3-4.6 3.3-2.3 0-4-.9-4.8-2.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></svg>", "eye": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\"/><circle cx=\"12\" cy=\"12\" r=\"3.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\"/></svg>", "play": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\"/><path d=\"M10 9.2v5.6l4.8-2.8z\" fill=\"#fff\"/></svg>"};
@@ -587,7 +587,7 @@ details.notes summary { color: #fff; }
   const header = (e) => { const el = document.getElementById(e.id), t = T(null, e.id);
     if (e.id === 'global') { el.innerHTML = `<span class="camp-n">★</span><div><small>Histórico de toda la campaña</small><h2>Global</h2><p>${F.fecha(t.desde)} – ${F.fecha(t.hasta)}${enCurso ? ' (en curso)' : ''} · Expectativa, Lanzamiento y Colecciona juntas · Meta, YouTube y Display</p></div><span class="camp-st live">Histórico</span>
       <nav class="camp-nav" aria-label="Secciones de Global"><a href="#kpis">KPIs</a><a href="#hallazgos">Resumen ejecutivo</a><a href="#global-met">Métricas y alcance</a><a href="#global-cre">Creativos</a><a href="#global-ent">Entrega diaria</a><a href="#global-gra">Gráficos</a><a href="#global-aud">Audiencia</a><a href="#global-det">Detalle diario</a></nav>`; return; }
-    const live = t.hasta === ult && enCurso, f = D.plan[e.fase], x = ETX[e.id];
+    const live = t.hasta === ult && enCurso && !(e.id === 'colecciona' && ult >= COLEC_FIN), f = D.plan[e.fase], x = ETX[e.id];
     el.style.setProperty('--c', e.c);
     el.innerHTML = `<span class="camp-n">${e.n}</span><div><small>${x.k} · Fase ${f.n} del plan · ${esc(f.nombre)}</small><h2>${e.nombre}</h2><p>${F.fecha(t.desde)} – ${F.fecha(t.hasta)}${live ? ' (en curso)' : ''} · ${x.canales}</p></div><span class="camp-st${live ? ' live' : ''}">${live ? 'Activa' : 'Finalizada'}</span>
       <div class="camp-stats"><div><small>INVERSIÓN</small><b class="num">${F.usd(t.costo)}</b></div><div><small>IMPRESIONES</small><b class="num">${F.int(t.imp)}</b></div><div><small>ALCANCE META</small><b class="num">${F.int(RES.meta[e.id][0])}</b></div><div><small>DÍAS CON PAUTA</small><b class="num">${t.dias}</b></div></div>
@@ -739,12 +739,12 @@ details.notes summary { color: #fff; }
   document.getElementById('btn-top').addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   document.getElementById('btn-notas').addEventListener('click', () => { const n = document.getElementById('notas'); n.open = true; n.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   const colec = T(null, 'colecciona');
-  document.getElementById('side-card').innerHTML = `<span class="side-h">Avance <span class="side-live">${enCurso ? 'EN CURSO' : 'AL ' + F.fecha(ult).toUpperCase()}</span></span>
+  document.getElementById('side-card').innerHTML = `<span class="side-h">Avance <span class="side-live">${enCurso ? 'EN CURSO' : ult >= COLEC_FIN ? 'COLECCIONA FINALIZADA' : 'AL ' + F.fecha(ult).toUpperCase()}</span></span>
     <div class="side-row"><span class="side-big" style="color:#fff">Día ${dia} de ${total}</span><span>cierre 31 dic</span></div>
     <div class="side-bar" role="img" aria-label="Día ${dia} de ${total}">${FASES.map(([a, b, c]) => `<i style="width:${(days(a, b) + 1) / total * 100}%;background:${c}"></i>`).join('')}<span class="now" style="left:calc(${dia / total * 100}% - 1px)"></span></div>
     <div class="side-row"><span>Inversión</span><b class="num">${F.usd(inv)}</b></div>
     <div class="side-row"><span>Impresiones</span><b class="num">${F.M(imp)}</b></div>
-    <div class="side-row"><span>Colecciona (activa)</span><b class="num">${F.M(colec.imp)}</b></div>
+    <div class="side-row"><span>Colecciona${ult >= COLEC_FIN ? ' (finalizó el 30 nov)' : ' (activa)'}</span><b class="num">${F.M(colec.imp)}</b></div>
     <div class="side-row"><span>Datos al</span><b>${F.fecha(ult)}</b></div>`;
   addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
   const layout = () => { Object.values(SEC).forEach((st) => { drawDia(st); drawGra(st); fitCres(st.q('cres')); }); spy(); };
