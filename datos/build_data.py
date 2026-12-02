@@ -10,7 +10,7 @@ import plan as P
 rows = lambda f: [l.split() for l in open(os.path.join(D0, f), encoding='utf-8') if l[:1] == '2']
 ETAPA_META = {'E': 'expectativa', 'L': 'lanzamiento', 'L2': 'lanzamiento', 'A': 'lanzamiento', 'C': 'colecciona', 'T': 'colecciona', 'D': 'diciembre'}
 ETAPA_YT = {'E': 'expectativa', 'L': 'lanzamiento', 'A': 'lanzamiento', 'C': 'colecciona'}
-CAMP_META = {'E': 'Expectativa', 'L': 'Lanzamiento', 'L2': 'Lanzamiento (conjunto 2)', 'A': 'Alma Pinolera', 'C': 'Colecciona · alcance', 'T': 'Colecciona · tráfico', 'D': 'Celebremos Nicaragua Diciembre'}
+CAMP_META = {'E': 'Expectativa', 'L': 'Lanzamiento', 'L2': 'Lanzamiento (conjunto 2)', 'A': 'Alma Pinolera', 'C': 'Colecciona · alcance', 'T': 'Colecciona · tráfico', 'D': 'Celebremos a lo Nica'}
 CAMP_YT = {'E': 'Expectativa', 'L': 'Lanzamiento', 'A': 'Alma Pinolera', 'C': 'Colecciona · video'}
 LPV_TRF = 73590            # Landing page views de la campaña de tráfico (bloque COLECCIONA, columna FV)
 LINK_CLICKS_COLECCIONA = 129525  # Link clicks del bloque COLECCIONA (alcance + tráfico)
