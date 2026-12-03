@@ -9,9 +9,9 @@ import plan as P
 
 rows = lambda f: [l.split() for l in open(os.path.join(D0, f), encoding='utf-8') if l[:1] == '2']
 ETAPA_META = {'E': 'expectativa', 'L': 'lanzamiento', 'L2': 'lanzamiento', 'A': 'lanzamiento', 'C': 'colecciona', 'T': 'colecciona', 'D': 'diciembre'}
-ETAPA_YT = {'E': 'expectativa', 'L': 'lanzamiento', 'A': 'lanzamiento', 'C': 'colecciona'}
+ETAPA_YT = {'E': 'expectativa', 'L': 'lanzamiento', 'A': 'lanzamiento', 'C': 'colecciona', 'D': 'diciembre'}
 CAMP_META = {'E': 'Expectativa', 'L': 'Lanzamiento', 'L2': 'Lanzamiento (conjunto 2)', 'A': 'Alma Pinolera', 'C': 'Colecciona · alcance', 'T': 'Colecciona · tráfico', 'D': 'Celebremos a lo Nica'}
-CAMP_YT = {'E': 'Expectativa', 'L': 'Lanzamiento', 'A': 'Alma Pinolera', 'C': 'Colecciona · video'}
+CAMP_YT = {'E': 'Expectativa', 'L': 'Lanzamiento', 'A': 'Alma Pinolera', 'C': 'Colecciona · video', 'D': 'Celebremos a lo Nica'}
 LPV_TRF = 73590            # Landing page views de la campaña de tráfico (bloque COLECCIONA, columna FV)
 LINK_CLICKS_COLECCIONA = 129525  # Link clicks del bloque COLECCIONA (alcance + tráfico)
 
@@ -41,7 +41,7 @@ for etapa, rs in MC.items():
             x['alcance'] += int(r[2] or 0); x['impresiones'] += int(r[3] or 0)
     cre_meta[etapa] = sorted([dict(anuncio=k, **{kk: vv for kk, vv in v.items() if kk != 'dias'}, desde=min(v['dias']), hasta=max(v['dias'])) for k, v in t.items()], key=lambda r: -r['impresiones'])
 
-cre_yt = {e: sorted([dict(video=k, views=v[0], desde=v[1], hasta=v[2]) for k, v in GC['yt_' + e].items()], key=lambda r: -r['views']) for e in ('expectativa', 'lanzamiento', 'colecciona')}
+cre_yt = {e: sorted([dict(video=k, views=v[0], desde=v[1], hasta=v[2]) for k, v in GC['yt_' + e].items()], key=lambda r: -r['views']) for e in ('expectativa', 'lanzamiento', 'colecciona', 'diciembre')}
 cre_gdn = sorted([dict(url=k, impresiones=v[0], clics=v[1], desde=v[2], hasta=v[3]) for k, v in GC['gdn'].items()], key=lambda r: -r['impresiones'])
 
 plan = [dict(n=f['n'], nombre=f['nombre'], ini=f['ini'], fin=f['fin'], presupuesto=f['presupuesto'], objetivo=f['objetivo'], mix=f['mix'], material=f['material'], canales=f['canales']) for f in P.FASES]

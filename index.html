@@ -453,7 +453,7 @@ details.notes summary { color: #fff; }
     <summary>Notas sobre las cifras</summary>
     <ul>
       <li>Fuente: hoja "Data Toña 2026", pestañas Data_Celebremos_FB_Ads y Data_Celebremos_GA_Ads. La pauta Always On (AON) no se incluye.</li>
-      <li>Etapas: Expectativa (Meta y YouTube, 25 ago – 7 sep); Lanzamiento (incluye Lanzamiento Sept, su conjunto 2 y Alma Pinolera); Colecciona (Meta alcance y tráfico, YouTube video y Display; finalizó el 30 nov en los tres canales); Celebremos a lo Nica (fase 4, inició el 2 dic; por ahora con datos de Meta, sin región; YouTube y Display por incorporar). Global = toda la campaña.</li>
+      <li>Etapas: Expectativa (Meta y YouTube, 25 ago – 7 sep); Lanzamiento (incluye Lanzamiento Sept, su conjunto 2 y Alma Pinolera); Colecciona (Meta alcance y tráfico, YouTube video y Display; finalizó el 30 nov en los tres canales); Celebremos a lo Nica (fase 4, inició el 2 dic; Meta y YouTube con región; Display por incorporar). Global = toda la campaña.</li>
       <li>Alcance y usuarios únicos de cada etapa = valores de resumen de la hoja (Reach / Usuarios del bloque); no se suman entre etapas ni canales.</li>
       <li>Inversión = costo de plataforma. En YouTube se calcula como costo por view × views de cada día. El presupuesto del plan ($36,849.30) incluye comisión de agencia, por eso no se compara directamente con la inversión de plataforma.</li>
       <li>Las metas del plan por fase (alcance, impresiones, views, clics) se comparan con la etapa equivalente: Expectativa → Fase 1, Lanzamiento → Fase 2, Colecciona → Fase 3, Celebremos a lo Nica → Fase 4.</li>
@@ -584,7 +584,7 @@ details.notes summary { color: #fff; }
     return es.includes('colecciona') ? C.display : []; };
 
   // ===== Secciones: Global (histórico) y una por campaña, sin mezclar =====
-  const ETX = { expectativa: { k: 'Campaña 1 de 4', canales: 'Meta y YouTube' }, lanzamiento: { k: 'Campaña 2 de 4', canales: 'Meta y YouTube · incluye Alma Pinolera' }, colecciona: { k: 'Campaña 3 de 4', canales: 'Meta (alcance y tráfico), YouTube video y Display' }, diciembre: { k: 'Campaña 4 de 4', canales: 'Meta (alcance) · YouTube y Display por incorporar' } };
+  const ETX = { expectativa: { k: 'Campaña 1 de 4', canales: 'Meta y YouTube' }, lanzamiento: { k: 'Campaña 2 de 4', canales: 'Meta y YouTube · incluye Alma Pinolera' }, colecciona: { k: 'Campaña 3 de 4', canales: 'Meta (alcance y tráfico), YouTube video y Display' }, diciembre: { k: 'Campaña 4 de 4', canales: 'Meta (alcance) y YouTube video · Display por incorporar' } };
   const metLbl = { impresiones: 'Impresiones', costo: 'Inversión', alcance: 'Alcance / usuarios' };
   const chName = (c, e) => c === 'YouTube' && e === 'colecciona' ? 'YouTube · video' : c === 'Display' && e === 'colecciona' ? 'Display (GDN)' : c;
   const chTile = (c, e) => { const t = T(c, e); if (!t.imp) return ''; const k = c === 'Meta' ? 'meta' : c === 'YouTube' ? 'youtube' : 'display'; const rs = (RES[k] || {})[e === 'global' && c === 'Display' ? 'colecciona' : e];
