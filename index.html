@@ -589,6 +589,8 @@ details.notes summary { color: #fff; }
   const chName = (c, e) => c === 'YouTube' && e === 'colecciona' ? 'YouTube · video' : c === 'Display' && e === 'colecciona' ? 'Display (GDN)' : c;
   const chTile = (c, e) => { const t = T(c, e); if (!t.imp) return ''; const k = c === 'Meta' ? 'meta' : c === 'YouTube' ? 'youtube' : 'display'; const rs = (RES[k] || {})[e === 'global' && c === 'Display' ? 'colecciona' : e];
     const rows = [[c === 'Meta' ? 'Alcance' : 'Usuarios únicos', rs ? F.int(rs[0]) : '—'], ['Frecuencia', rs ? F.d2(rs[1]) : '—'], ['Impresiones', F.int(t.imp)], ['Inversión', F.usd(t.costo)], ['CPM', F.usd(t.costo / t.imp * 1000)]];
+    // Global: YouTube sin usuarios únicos, frecuencia ni CPM
+    if (c === 'YouTube' && e === 'global') for (const x of ['Usuarios únicos', 'Frecuencia', 'CPM']) rows.splice(rows.findIndex((r) => r[0] === x), 1);
     if (c === 'Meta') rows.push(['Interacciones', F.int(t.inter)], ['Clics', F.int(t.clics)], ['Reproducciones de video', F.int(t.repro)]);
     if (c === 'YouTube') rows.push(['Views', F.int(t.views)], ['VTR', F.pct1(t.views / t.imp)], ['CPV', '$' + nf(4).format(t.costo / t.views)], ['Clics', F.int(t.clics)]);
     if (c === 'Display') rows.push(['Clics', F.int(t.clics)], ['CTR', F.pct2(t.clics / t.imp)]);
