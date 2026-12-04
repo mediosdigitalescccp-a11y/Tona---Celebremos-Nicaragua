@@ -770,5 +770,21 @@ details.notes summary { color: #fff; }
   let w = innerWidth, t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (innerWidth !== w) { w = innerWidth; layout(); } }, 150); });
 })();
 </script>
+<!-- Textos justificados y sin guiones -->
+<style>*{-webkit-hyphens:none!important;-ms-hyphens:none!important;hyphens:none!important}.jx{text-align:justify!important}</style>
+<script>
+(function(){
+  var SEL = 'p,li,figcaption,blockquote,dd';
+  function fix(){ document.querySelectorAll(SEL).forEach(function(el){
+    if (el.dataset.jx) return; el.dataset.jx = 1;
+    var ta = getComputedStyle(el).textAlign;
+    if (ta === 'start' || ta === 'left' || ta === 'justify') el.classList.add('jx');
+  }); }
+  var t; function later(){ cancelAnimationFrame(t); t = requestAnimationFrame(fix); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  addEventListener('load', fix);
+  new MutationObserver(later).observe(document.documentElement, {childList:true, subtree:true});
+})();
+</script>
 </body>
 </html>
