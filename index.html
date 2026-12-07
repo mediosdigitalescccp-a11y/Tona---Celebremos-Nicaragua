@@ -218,11 +218,12 @@ details.notes ul { line-height: 1.6; padding-left: 18px; }
 .exec-logo { position: absolute; right: 3%; top: 24px; height: 54px; width: auto; background: #fff; border-radius: 10px; padding: 5px 9px; }
 .exec-k { display: block; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 .exec h3 { font-size: 26px; font-weight: 900; color: #fff; margin: 4px 0 18px; max-width: calc(100% - 130px); }
-.exec .find { background: rgba(255,255,255,.96); color: var(--fg); border-left-width: 5px; box-shadow: 0 8px 20px rgba(0,0,0,.22); text-align: justify; display: flex; flex-direction: column; justify-content: center; padding: 16px 18px; }
+.exec .find { background: rgba(255,255,255,.96); color: var(--fg); border-left-width: 5px; box-shadow: 0 8px 20px rgba(0,0,0,.22); text-align: justify; display: flex; flex-direction: column; justify-content: flex-start; padding: 16px 18px; }
+@supports (grid-template-rows: subgrid) { .exec .find { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; } .exec .find .find-a { align-self: start; } }
 .exec .find small { text-align: center; font-size: 11.5px; margin-bottom: 8px; }
 .exec .find .find-a { text-align: justify; }
 .exec .find .find-t { margin: 0; }
-.exec .find .find-t, .exec .find .find-a { hyphens: auto; -webkit-hyphens: auto; }
+.exec .find .find-t, .exec .find .find-a { hyphens: none; -webkit-hyphens: none; }
 .exec-side { position: absolute; left: 1.4%; width: 13.2%; top: 34px; bottom: 21%; display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px; text-align: center; }
 .exec-side > small { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 .exec-side div { background: rgba(255,255,255,.07); border: 1px solid rgba(242,180,15,.35); border-radius: 14px; padding: 12px 6px; }
