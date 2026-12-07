@@ -518,7 +518,7 @@ details.notes summary { color: #fff; }
   const INI = '2026-08-25', FIN = '2026-12-31', days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
   const dia = Math.min(days(INI, ult) + 1, days(INI, FIN) + 1), total = days(INI, FIN) + 1;
 
-  document.getElementById('lead').innerHTML = `Del ${F.fecha(INI)} al ${F.fecha(ult)}${enCurso ? ' (en curso)' : ''}, Celebremos Nicaragua suma <b>${F.int(imp)}</b> impresiones y <b>${F.int(G.yt.views)}</b> views en YouTube, con <b>${F.int(RES.meta.global[0])}</b> usuarios alcanzados en Meta y <b>${F.int(RES.youtube.global[0])}</b> usuarios únicos en YouTube.`;
+  document.getElementById('lead').innerHTML = `Del ${F.fecha(INI)} al ${F.fecha(ult)}${enCurso ? ' (en curso)' : ''}, Celebremos Nicaragua suma <b>${F.int(imp)}</b> impresiones y <b>${F.int(G.yt.views)}</b> views en YouTube, con un alcance de <b>${F.int(RES.meta.global[0])}</b> en Meta y <b>${F.int(RES.youtube.global[0])}</b> usuarios únicos en YouTube.`;
   const FASES = [['2026-08-25', '2026-09-07', 'var(--e1)'], ['2026-09-08', '2026-11-02', 'var(--e2)'], ['2026-11-03', COLEC_FIN, 'var(--e3)'], ['2026-12-01', FIN, 'var(--e4)']];
   document.getElementById('prog').innerHTML = `<div class="prog-top"><span>Avance de la campaña<br><b>Día ${dia} de ${total}</b></span><span style="text-align:right">Datos al<br><b>${F.fecha(ult)}${enCurso ? ' (en curso)' : ''}</b></span></div>
     <div class="prog-bar">${FASES.map(([a, b, c]) => `<i style="width:${(days(a, b) + 1) / total * 100}%;background:${c};opacity:.85"></i>`).join('')}<span class="prog-now" style="left:calc(${dia / total * 100}% - 1px)"></span></div>
@@ -531,7 +531,7 @@ details.notes summary { color: #fff; }
     ['eye', 'Impresiones totales', F.int(imp), 'CPM promedio <b>' + F.usd(inv / imp * 1000) + '</b>'],
     ['play', 'Views en YouTube', F.int(G.yt.views), 'VTR <b>' + F.pct1(G.yt.views / G.yt.imp) + '</b> · CPV ' + '$' + nf(4).format(G.yt.costo / G.yt.views)]];
   document.getElementById('kc').innerHTML = kc.map(([ic, a, b, c]) => `<div class="kc-i"><i>${ICO[ic]}</i><div><small>${a}</small><b class="num">${b}</b><span>${c}</span></div></div>`).join('');
-  const tiles = [['Alcance Meta', F.int(RES.meta.global[0]), 'usuarios únicos · frecuencia ' + F.d2(RES.meta.global[1]), 'var(--c-meta)'], ['Views YouTube', F.int(G.yt.views), 'VTR ' + F.pct1(G.yt.views / G.yt.imp) + ' · CPV $' + nf(4).format(G.yt.costo / G.yt.views), 'var(--c-yt)'],
+  const tiles = [['Alcance Meta', F.int(RES.meta.global[0]), 'frecuencia ' + F.d2(RES.meta.global[1]), 'var(--c-meta)'], ['Views YouTube', F.int(G.yt.views), 'VTR ' + F.pct1(G.yt.views / G.yt.imp) + ' · CPV $' + nf(4).format(G.yt.costo / G.yt.views), 'var(--c-yt)'],
     ['Impresiones Display', F.int(G.gdn.imp), 'CPM ' + F.usd(G.gdn.costo / G.gdn.imp * 1000) + ' · CTR ' + F.pct2(G.gdn.clics / G.gdn.imp), 'var(--c-gdn)']];
   document.getElementById('tiles').innerHTML = tiles.map(([a, b, c, col]) => `<div class="tile" style="--c:${col}"><small>${a}</small><b class="num">${b}</b><span>${c}</span></div>`).join('');
   document.getElementById('back-cap').textContent = 'Datos al ' + F.fecha(D.actualizado) + ' · CCCP UM Nicaragua';
@@ -573,7 +573,7 @@ details.notes summary { color: #fff; }
       ['Display', 'var(--c-gdn)', `Los cinco mejores banners logran un CTR de <b>${F.pct2(ctrTop)}</b>, <b>${x(ctrTop, ctrLow)}</b> el de los cinco más bajos (${F.pct2(ctrLow)}): el diseño marca la diferencia.`, 'Rotar el presupuesto hacia los banners ganadores y replicar su composición en las nuevas piezas.'],
       ['Audiencia', 'var(--c-meta)', `El público de <b>${edad[0][0]}</b> años es el núcleo (${F.pct(edad[0][1] / edT)} del alcance en Meta), seguido de <b>${edad[1][0]}</b> (${F.pct(edad[1][1] / edT)}). El video de YouTube mantiene un VTR estable entre etapas (${F.pct1(yt('lanzamiento'))} en Lanzamiento y ${F.pct1(yt('colecciona'))} en Colecciona), sin señales de desgaste.`, 'Mantener el video principal como ancla y sumar cortes cortos para el público de 18 a 24 años, que puede crecer.']
     ];
-    document.getElementById('exec-side').innerHTML = '<small>Cifras clave</small>' + [[F.M(imp), 'impresiones totales'], [F.M(RES.meta.global[0]), 'usuarios alcanzados en Meta'], [F.M(G.yt.views), 'views en YouTube'], [F.M(D.extras.lpv), 'visitas al sitio para registrar latas']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
+    document.getElementById('exec-side').innerHTML = '<small>Cifras clave</small>' + [[F.M(imp), 'impresiones totales'], [F.M(RES.meta.global[0]), 'de alcance en Meta'], [F.M(G.yt.views), 'views en YouTube'], [F.M(D.extras.lpv), 'visitas al sitio para registrar latas']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
     document.getElementById('finds').innerHTML = cards.map(([k, c, t, o]) => `<div class="find" style="--c:${c}"><small>${k}</small><p class="find-t">${t}</p><p class="find-a"><b>Oportunidad:</b> ${o}</p></div>`).join('');
   }
 
