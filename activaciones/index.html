@@ -420,6 +420,11 @@ details.notes summary { color: #fff; }
 .cmp .hb { width: 100%; }
 @media (min-width: 1181px) { .blk .ch-tiles.n5 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .blk .ch-tiles.n5 > * { grid-column: span 2; } .blk .ch-tiles.n5 > :nth-child(n+4) { grid-column: span 3; } }
 .cre-body .cre-name { display: block; }
+.back { position: relative; container-type: inline-size; }
+.back-t { position: absolute; left: 24%; right: 24%; top: 34%; text-align: center; line-height: 1.05; color: var(--green-d); }
+.back-t small { display: block; font-size: 2.2cqw; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--red); }
+.back-t b { display: block; font-size: 6.4cqw; font-weight: 900; margin-top: 1cqw; }
+.back-t i { display: block; font-style: italic; font-size: 3.2cqw; font-weight: 600; color: var(--green); margin-top: 1.4cqw; }
 #cmp-tbl { font-size: 11.5px; min-width: 0; }
 #cmp-tbl th, #cmp-tbl td { padding: 7px 5px; }
 @media (max-width: 1180px) { #cmp-tbl { min-width: 980px; } }
@@ -476,12 +481,12 @@ details.notes summary { color: #fff; }
   <header class="camp-h" id="conciertos"></header>
   <div class="blk" id="blk-conciertos"></div>
 
-  <figure class="back" id="cierre"><img src="img/contraportada.webp" alt="¡Celebremos lo Nuestro!" width="1917" height="1078" loading="lazy"><figcaption><img src="img/logo_cccp_um.png" alt="CCCP | UM"><span id="back-cap">Datos al —</span></figcaption></figure>
+  <figure class="back" id="cierre"><img src="img/cierre.webp" alt="Toña · Activaciones 2026" width="1917" height="1078" loading="lazy"><span class="back-t"><small>Toña Nicaragua</small><b>Activaciones 2026</b><i>Gracias</i></span><figcaption><img src="img/logo_cccp_um.png" alt="CCCP | UM"><span id="back-cap">Datos al —</span></figcaption></figure>
 
   <details class="notes" id="notas">
     <summary>Notas sobre las cifras</summary>
     <ul>
-      <li>Fuente: hoja "Data Toña 2026 - Activaciones", pestaña Data_Activaciones_FB_Ads (Meta: Facebook e Instagram). No incluye la pauta de Celebremos Nicaragua, Mundial, Hípica ni latas.</li>
+      <li>Fuente: hoja "Data Toña 2026 - Activaciones", pestaña Data_Activaciones_FB_Ads (Meta: Facebook e Instagram). Incluye solo las campañas de activaciones de marca.</li>
       <li>Alcance de cada campaña: usuarios únicos que vieron la campaña, según el desglose por género de la hoja. No se suma entre campañas ni entre activaciones.</li>
       <li>Alcance y frecuencia de una activación o del global: promedio de sus campañas. El CPM se calcula con la inversión y las impresiones totales; no se suman ni se promedian CPM.</li>
       <li>El alcance diario no se suma entre días. Tasa de interacción = interacciones ÷ impresiones.</li>
