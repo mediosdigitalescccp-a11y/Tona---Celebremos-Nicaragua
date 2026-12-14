@@ -485,7 +485,7 @@ details.notes summary { color: #fff; }
   </aside>
 </div>
 
-<script src="datos.js?v=19"></script>
+<script src="datos.js?v=20"></script>
 <script>
 (() => {
   const D = window.TN_DATA, R = D.diario;
@@ -745,7 +745,7 @@ details.notes summary { color: #fff; }
   const drawTabla = (st) => { const detCh = st.det, g = st.e.id === 'global', rs = sel(detCh, st.e.id).sort((a, b) => b.fecha.localeCompare(a.fecha) || a.campana.localeCompare(b.campana));
     const extra = detCh === 'Meta' ? [['Interacciones', 'interacciones'], ['Clics', 'clics'], ['Reproducciones', 'reproducciones']] : detCh === 'YouTube' ? [['Views', 'views'], ['Clics', 'clics']] : [['Clics', 'clics']];
     const mk = (r) => { const e = ET.find((x) => x.id === r.etapa); return `<span class="mk" style="--c:${e.c}">${e.nombre}</span>`; };
-    const tr = (r, tot) => `<tr class="${tot ? 'tot' : r.fecha === ult && enCurso ? 'partial' : ''}"><td>${tot ? 'Total' : F.fecha(r.fecha)}</td>${g ? `<td>${tot ? '' : mk(r)}</td>` : ''}<td>${tot ? '' : esc(r.campana)}</td><td class="num">${tot ? '—' : F.int(r.alcance)}</td><td class="num">${F.int(r.impresiones)}</td>${extra.map(([, k]) => `<td class="num">${F.int(r[k] || 0)}</td>`).join('')}<td class="num">${F.usd(r.costo)}</td><td class="num">${F.usd(r.costo / r.impresiones * 1000)}</td></tr>`;
+    const tr = (r, tot) => `<tr class="${tot ? 'tot' : r.fecha === ult && enCurso ? 'partial' : ''}"><td>${tot ? 'Total' : F.fecha(r.fecha)}</td>${g ? `<td>${tot ? '' : mk(r)}</td>` : ''}<td>${tot ? '' : esc(r.campana)}</td><td class="num">${tot ? '—' : F.int(r.alcance)}</td><td class="num">${F.int(r.impresiones)}</td>${extra.map(([, k]) => `<td class="num">${F.int(r[k] || 0)}</td>`).join('')}<td class="num">${F.usd(r.costo)}</td><td class="num">${(r.impresiones ? F.usd(r.costo / r.impresiones * 1000) : '—')}</td></tr>`;
     const totR = { impresiones: sum(rs, 'impresiones'), costo: sum(rs, 'costo') }; extra.forEach(([, k]) => { totR[k] = sum(rs, k); });
     const t = st.q('tbl'); t.classList.toggle('noet', !g);
     t.innerHTML = `<thead><tr><th>Fecha</th>${g ? '<th>Etapa</th>' : ''}<th>Campaña</th><th>${detCh === 'Meta' ? 'Alcance' : 'Usuarios'}</th><th>Impresiones</th>${extra.map(([h]) => `<th>${h}</th>`).join('')}<th>Inversión</th><th>CPM</th></tr></thead><tbody>` + tr(totR, true) + rs.map((r) => tr(r)).join('') + '</tbody>'; };
